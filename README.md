@@ -15,7 +15,7 @@
 
 ## Overview
 
-**PGS-FrameTalk** turns any video or audio file into an interactive language lesson — entirely on your own machine. Inspired by [Language Reactor](https://www.languagereactor.com/), it adds a local-first learning layer on top of Telegram's **TinyASR** speech engine:
+**PGS-FrameTalk** turns any video or audio file into an interactive language lesson — entirely on your own machine. It adds a local-first learning layer on top of Telegram's **TinyASR** speech engine:
 
 - play any local or direct-URL media and get **real-time English / Persian subtitles** streamed through `ffmpeg` + TinyASR;
 - **click any word** (or select a phrase) in the subtitles, transcript or batch preview to get Persian translation, dictionary definitions, a pronunciation button and the exact scene context;
@@ -461,7 +461,6 @@ Verified locally on Windows / Python 3.13: **`smoke_test.py` 9/9**, **`verify_ui
 - **[TinyASR](https://github.com/dkaraush/tinyasr)** by dkaraush and the **TinyASR** models by [TelegramMessenger](https://huggingface.co/TelegramMessenger/TinyASR) — speech recognition engine, Silero VAD, `tinypar`, `tinylid` (TinyASR is GPL-3.0-or-later; its source, binaries and weights are not redistributed in this repository — clone and build them locally).
 - **Hugging Face models**: [`omid1989ahmadi/marian-en-fa`](https://huggingface.co/omid1989ahmadi/marian-en-fa) and [`facebook/nllb-200-distilled-600M`](https://huggingface.co/facebook/nllb-200-distilled-600M).
 - **[Ollama](https://ollama.com)** for making local LLM serving trivial, and the `phi4-mini` / `deepseek-r1` model authors.
-- **[Language Reactor](https://www.languagereactor.com/)** for the dual-subtitle learning inspiration.
 - **Free Dictionary API** (`dictionaryapi.dev`), Google Translate public endpoint, MyMemory; **FastAPI**, **Uvicorn**, **Electron**, and the **Inter** & **Vazirmatn** typefaces (SIL OFL).
 
 *No media files are bundled in the repository. The product-tour screenshots (`01`–`05`) use a synthetic solid-colour fixture generated locally; the real-world showcase (`1.png`–`6.jpg`) contains third-party film frames captured from the author's own playback sessions.*
