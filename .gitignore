@@ -44,15 +44,6 @@ electron/dist/
 electron/out/
 npm-debug.log*
 
-# Legacy local screenshots (old branding + third-party movie frames). Kept on disk for the
-# author only; the published demo screenshots are images/01-*.png .. 05-*.png.
-/images/1.png
-/images/2.png
-/images/3.png
-/images/4.png
-/images/5.png
-/images/6.jpg
-
 # Media files: never commit movies, recordings, generated audio/video or test fixtures
 *.mp4
 *.m4v

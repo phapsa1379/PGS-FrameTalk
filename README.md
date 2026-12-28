@@ -55,6 +55,8 @@ There are no accounts, no API keys, no cloud speech recognition and no cloud LLM
 
 ## Screenshots
 
+### Product tour — synthetic demo media
+
 Captured from the real Electron app through the Chrome DevTools Protocol. Demo media is the synthetic fixture `tests/fixtures/video_en.mp4`, so no third-party footage appears.
 
 **01 · Live Player & Subtitles** — streaming captions, active cue highlighted in the live transcript, overlay controls and the settings sidebar.
@@ -72,6 +74,32 @@ Captured from the real Electron app through the Chrome DevTools Protocol. Demo m
 | Search, word/phrase filters, translations, context, examples, pronunciation and Anki-compatible CSV/JSON export. | All three translation engines in the mode selector (Offline Marian **Ready**), with Ollama **Online** and the recommended `phi4-mini` model. |
 
 > Screenshot `05` shows the mode selector expanded for clarity. More details and reproduction notes: [`images/README.md`](images/README.md).
+
+### Real-world playback showcase
+
+Six additional captures from real viewing sessions — a full-length English film playing locally from a zero-copy `Local file · no copy` source, TinyASR streaming live captions, lookups opened over the paused scene, the vocabulary notebook filled from that session, and the local Ollama tutor answering in context. These captures predate the **PGS-FrameTalk** rename (the window title still reads *TinyASR Studio*); the product and features are the same. All six files (`1.png`–`6.jpg`) are tracked in `images/` alongside the product tour.
+
+**`1.png` · Live player & streaming transcript during real playback**
+
+![Real-world live player with streaming subtitles and transcript](images/1.png)
+
+*TinyASR transcribes a 50-minute local video in real time (`Local file · no copy · 442 MB`, English detected by `tinylid` at 76%): the subtitle block overlays the video while the live transcript keeps 9 committed segments on the right and auto-scrolls.*
+
+| `2.png` · Stacked lookup over a paused film scene | `3.png` · Vocabulary notebook built from real viewing |
+|---|---|
+| ![Real-world nested lookup popover for the word enabled](images/2.png) | ![Real-world vocabulary notebook with saved words](images/3.png) |
+| Clicking a word inside the popover pushes a second layer (`can › enabled`, `2 layers`) with Back, breadcrumb, translation, dictionary senses, examples and the exact scene sentence. | Every saved word carries its translation, phonetic, part of speech, source, timestamp, context sentence and examples — searchable, filterable and exportable as CSV/JSON. |
+
+| `4.png` · Fullscreen lookup: “whole” | `5.png` · Fullscreen lookup: “swore” |
+|---|---|
+| ![Real-world fullscreen lookup popover for the word whole](images/4.png) | ![Real-world fullscreen lookup popover for the word swore](images/5.png) |
+| Fullscreen playback keeps video and subtitles together; the draggable caption block sits over the image while the lookup card shows Persian translation, senses, examples and the exact context sentence. | The same fullscreen flow with **Save word** and **Ask AI Tutor** anchored under the lookup card. |
+
+**`6.jpg` · Local AI tutor on a real scene**
+
+![Real-world Ollama AI tutor explaining a word in context](images/6.jpg)
+
+*The Ollama tutor (`phi4-mini:latest`) explains the looked-up word from the paused scene next to the lookup card, streaming its answer (Stop button visible mid-stream) with the automatic CPU-fallback notice when the GPU is busy.*
 
 ---
 
@@ -436,4 +464,4 @@ Verified locally on Windows / Python 3.13: **`smoke_test.py` 9/9**, **`verify_ui
 - **[Language Reactor](https://www.languagereactor.com/)** for the dual-subtitle learning inspiration.
 - **Free Dictionary API** (`dictionaryapi.dev`), Google Translate public endpoint, MyMemory; **FastAPI**, **Uvicorn**, **Electron**, and the **Inter** & **Vazirmatn** typefaces (SIL OFL).
 
-*No third-party media is bundled: the demo screenshots use a synthetic solid-colour fixture generated locally.*
+*No media files are bundled in the repository. The product-tour screenshots (`01`–`05`) use a synthetic solid-colour fixture generated locally; the real-world showcase (`1.png`–`6.jpg`) contains third-party film frames captured from the author's own playback sessions.*
