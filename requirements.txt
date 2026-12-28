@@ -1,0 +1,45 @@
+# ============================================================================
+# PGS-FrameTalk - Python dependencies
+# Install core packages with:  python -m pip install -r requirements.txt
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# CORE (required for the web UI / desktop app)
+# ----------------------------------------------------------------------------
+# The TinyASR speech engine is a native shared library loaded through ctypes
+# (tinyasr_wrapper.py), so it needs NO Python package. The CLI (transcribe.py,
+# smoke_test.py) uses only the standard library. The FastAPI backend needs
+# just these three packages:
+fastapi>=0.110
+uvicorn>=0.27
+websockets>=12.0
+
+# ----------------------------------------------------------------------------
+# OPTIONAL #1 - Offline translation engines (Marian EN-FA / NLLB-200)
+# ----------------------------------------------------------------------------
+# Only needed for Settings -> Translation mode -> "Offline - Marian EN-FA"
+# (~240 MB) or "Offline - NLLB-200 600M" (higher accuracy). The default
+# "Online (Fast)" mode uses Google Translate + MyMemory and needs none of these.
+# Install with:
+#     python -m pip install torch transformers sentencepiece tokenizers
+# Model weights are downloaded once from Hugging Face on first use.
+# torch>=2.2
+# transformers>=4.40
+# sentencepiece>=0.2
+# tokenizers>=0.15
+
+# ----------------------------------------------------------------------------
+# OPTIONAL #2 - Local AI Tutor (Ollama)
+# ----------------------------------------------------------------------------
+# No Python package required. Install Ollama from https://ollama.com, then:
+#     ollama pull phi4-mini          (recommended)
+#     ollama pull deepseek-r1:1.5b   (lightweight alternative)
+# The app talks to the local Ollama server at http://127.0.0.1:11434 directly.
+
+# ----------------------------------------------------------------------------
+# OPTIONAL #3 - Development / test helpers (not needed at runtime)
+# ----------------------------------------------------------------------------
+# edge-tts   -> regenerate tests/fixtures/* voice notes (python tests/make_fixtures.py)
+# selenium   -> optional real-browser UI test (python tests/verify_browser.py)
+# edge-tts
+# selenium

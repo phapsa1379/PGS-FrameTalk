@@ -1,0 +1,14 @@
+{
+  "name": "pgs-frametalk",
+  "productName": "PGS-FrameTalk",
+  "version": "1.1.0",
+  "private": true,
+  "description": "PGS-FrameTalk - local-first bilingual video player, live subtitles, vocabulary notebook and Ollama AI tutor (Electron desktop shell for the local FastAPI backend)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^38.8.6"
+  }
+}

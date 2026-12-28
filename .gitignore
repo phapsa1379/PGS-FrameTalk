@@ -1,0 +1,98 @@
+# ============================================================================
+# PGS-FrameTalk - local runtime, model weights, media and build artefacts
+# ============================================================================
+
+# Runtime scratch: uploads, extracted audio, per-run workspaces (recreated on launch)
+tmp/
+
+# Local user data: SQLite vocabulary notebook + lookup cache (never commit)
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-*
+
+# Decompressed TinyASR model weights (re-inflated from tinyasr_repo/models/*.gz)
+models/
+*.tzf
+*.onnx
+*.tpar
+
+# Third-party TinyASR clone + Rust build output (sparse checkout, built locally - see README)
+tinyasr_repo/
+
+# Generated transcripts / batch outputs / verification scratch folders
+output/
+output/_verify_*/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / Electron
+node_modules/
+electron/node_modules/
+electron/dist/
+electron/out/
+npm-debug.log*
+
+# Legacy local screenshots (old branding + third-party movie frames). Kept on disk for the
+# author only; the published demo screenshots are images/01-*.png .. 05-*.png.
+/images/1.png
+/images/2.png
+/images/3.png
+/images/4.png
+/images/5.png
+/images/6.jpg
+
+# Media files: never commit movies, recordings, generated audio/video or test fixtures
+*.mp4
+*.m4v
+*.mkv
+*.avi
+*.mov
+*.webm
+*.wmv
+*.flv
+*.mpeg
+*.mpg
+*.m2ts
+*.ogv
+*.3gp
+*.mp3
+*.wav
+*.ogg
+*.oga
+*.opus
+*.m4a
+*.aac
+*.flac
+*.wma
+*.aiff
+*.aif
+*.amr
+*.mka
+
+# Local config, secrets and logs
+.env
+.env.*
+*.local
+*.log
+logs/
+
+# Editors / operating system junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
